@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stok Takip Uygulaması</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1> Stok Takip Uygulaması</h1>
+    </header>
+
+    <main>
+      <!-- Form Bölümü -->
+      <section class="form-section">
+        <h2>Yeni Malzeme Ekle</h2>
+        <form id="malzemeForm">
+          <div class="form-group">
+            <label for="isim">Malzeme İsmi *</label>
+            <input type="text" id="isim" required placeholder="Malzeme adını girin">
+          </div>
+
+          <div class="form-group">
+            <label for="fiyat">Fiyat (₺) *</label>
+            <input type="number" id="fiyat" required placeholder="0.00" step="0.01" min="0">
+          </div>
+
+          <div class="form-group">
+            <label for="detaylar">Detaylar</label>
+            <textarea id="detaylar" placeholder="Ek bilgiler (isteğe bağlı)" rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Ekle</button>
+        </form>
+      </section>
+
+      <!-- Malzeme Listesi Bölümü -->
+      <section class="list-section">
+        <h2>Malzeme Envanteri</h2>
+        <div id="loading" class="loading">Yükleniyor...</div>
+        <table id="malzemeTablosu" class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>İsim</th>
+              <th>Fiyat (₺)</th>
+              <th>Detaylar</th>
+              <th>Giriş Tarihi</th>
+              <th>İşlemler</th>
+            </tr>
+          </thead>
+          <tbody id="malzemeListesi">
+          </tbody>
+        </table>
+        <div id="bosListe" class="bos-mesaj">Henüz malzeme eklenmemiş</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Düzenleme Modal -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Malzemeyi Düzenle</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId">
+        
+        <div class="form-group">
+          <label for="editIsim">Malzeme İsmi</label>
+          <input type="text" id="editIsim" required>
+        </div>
+
+        <div class="form-group">
+          <label for="editFiyat">Fiyat (₺)</label>
+          <input type="number" id="editFiyat" required step="0.01" min="0">
+        </div>
+
+        <div class="form-group">
+          <label for="editDetaylar">Detaylar</label>
+          <textarea id="editDetaylar" rows="3"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Kaydet</button>
+          <button type="button" class="btn btn-secondary" id="cancelBtn">İptal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
